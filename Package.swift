@@ -10,8 +10,8 @@ let package = Package(
   targets: [
     .binaryTarget(
       name: "SinchRTC",
-      url: "https://download.sinch.com/ios/5.47.17/apple/dynamic/SinchRTC-iOS-5.47.17%2b2f078cb4.zip",
-      checksum: "7f3a8de4e90ac8815b449cfb13a46fb35905d73a1e8ad6637f18b75c73eb2f95"
+      url: "https://download.sinch.com/ios/5.49.9/apple/dynamic/SinchRTC-iOS-5.49.9%2b3cb5c284.zip",
+      checksum: "6ecf6cb23f7ede251e3c38965787fc4f5047d1902eb7e83feca6efe12223ab4a"
     ),
     .target(
       name: "SinchRTCLinkedFrameworks",
