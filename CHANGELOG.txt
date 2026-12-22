@@ -1,3 +1,26 @@
+5.49.9
+  - Call reports of incoming calls from the Sinch Voice V2 platform are now sent to Voice V2 call reporting.
+  - Fixed `SinchCallDelegate.callDidEnd(_:)` never being called for an incoming call whose call details could not be
+    retrieved after its push notification was relayed, for example because the device lost network connection.
+    Such a call now ends with `SinchCallDetails.EndCause.error`.
+  - Video calls now request 720p (1280x720) from the camera. The actual resolution depends on the camera's
+    supported formats and is lowered automatically when bandwidth or CPU is limited.
+
+5.48.27
+  - `sin_enableFullscreen:` and `sin_disableFullscreen:` (`sinEnableFullscreen(animated:)` and `sinDisableFullscreen(animated:)`
+    in Swift) now move the view into its own window instead of the application's first window, and animate from the view's
+    actual on-screen position. Calls made off the main thread log a warning and are performed asynchronously on the main queue.
+  - Add `SinchCall.dialHeaders`, which exposes the call headers as `[SinchDialHeader]` to support repeated keys.
+    Use it instead of `SinchCall.headers` for Voice V2 dials.
+  - Dials now support call headers with repeated keys. `callHeaders` in `SinchDialPhoneNumberOptions`, `SinchDialSipOptions`,
+    `SinchDialStreamOptions` and `SinchDialVoiceRelayOptions` is now `[SinchDialHeader]` instead of `[String: String]`,
+    and headers are sent in the given order.
+  - Fixed an internal call report event for the call initiation request missing when the call is ended before the initiation request completes.
+  - Add `callHeaders` to `SinchDialPhoneNumberOptions` to send custom call headers with `dialPhoneNumber(_:options:)`.
+  - Call headers over the 1024-byte limit now fail with the error message "Header size limit exceeded"
+    instead of the generic "Invalid headers".
+  - `dialSip(_:options:)`, `dialStream(_:options:)` and `dialVoiceRelay(_:options:)` no longer validate call headers locally.
+
 5.47.17
   - Fixed `startPlayingSoundFile` stopping its own sound right after it started, which caused ringtones and other
     sound files to not be heard. Also fixed `stopPlayingSoundFile` followed by `startPlayingSoundFile` stopping the new sound.
